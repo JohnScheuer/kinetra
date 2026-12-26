@@ -1,6 +1,6 @@
 # Showcase V3：权利与来源说明
 
-Showcase V3 作为拟议发布附件单独分发，不包含在源代码归档中。视频 SHA256 为 `9b41d62e65562d0754db996571dcc189a5fcd4a5abf6aa3c11f3fd813ca1f2d8`。
+Showcase V3 作为采纳的 v1.0.0 分发内容中的附件单独分发，不包含在源代码归档中。视频 SHA256 为 `9b41d62e65562d0754db996571dcc189a5fcd4a5abf6aa3c11f3fd813ca1f2d8`。
 
 据所有者声明：旁白是在启用付费 Starter 订阅后使用 ElevenLabs 生成，采用 “Yu — Natural & Energetic Asian Female” 语音；背景音乐使用 ChatGPT 生成；视频制作由所有者请求 ChatGPT 完成。以上均为所有者声明，不表示 ElevenLabs 或 OpenAI 对项目的认可。
 

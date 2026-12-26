@@ -1,5 +1,28 @@
 ![KINETRA — conceptual vector banner](assets/brand/kinetra-hero-vector.svg)
 
+<p align="center">
+  <img src="assets/badges/release.svg" alt="Release: v1.0.0" height="20">
+  <img src="assets/badges/license.svg" alt="License: Apache 2.0" height="20">
+  <img src="assets/badges/cpp.svg" alt="C++: 20" height="20">
+  <img src="assets/badges/cmake.svg" alt="CMake: 3.22.1" height="20">
+</p>
+
+<p align="center">
+  <img src="assets/badges/mujoco.svg" alt="MuJoCo: 4.2.0" height="20">
+  <img src="assets/badges/eigen.svg" alt="Eigen: 3.4.0" height="20">
+  <img src="assets/badges/threejs.svg" alt="Three.js: r160" height="20">
+  <img src="assets/badges/doctest.svg" alt="doctest: 2.5.3" height="20">
+</p>
+
+<p align="center">
+  <img src="assets/badges/ubuntu.svg" alt="Ubuntu: 22.04" height="20">
+  <img src="assets/badges/environment.svg" alt="Environment: WSL2" height="20">
+  <img src="assets/badges/gcc.svg" alt="GCC: 11.4" height="20">
+  <img src="assets/badges/architecture.svg" alt="Architecture: x86-64" height="20">
+</p>
+
+CMake and the third badge row describe the observed R4 reproduction environment (Ubuntu 22.04.5, GCC 11.4.0); they are not minimum requirements or a compatibility matrix. Historical Phase 5.2-C benchmarks have separate provenance; see [REPRODUCING.md](REPRODUCING.md) and the runtime section below.
+
 # KINETRA 金特拉
 
 English · [简体中文](README.zh-CN.md)
@@ -117,9 +140,9 @@ RRT-Connect planning with shortcutting uses a discrete collision checker. Path r
 
 ![High-performance runtime](assets/brand/05-runtime.svg)
 
-Fixed-step episode execution, bounded telemetry interfaces, CSV output and benchmark tooling support performance analysis. Historical Release measurements below are medians of run medians from three repetitions on a WSL2 host; exact CPU/build context remains to be attached before publication.
+Fixed-step episode execution, bounded telemetry interfaces, CSV output and benchmark tooling support performance analysis. The values below are attributed to three historical Release repetitions by the Phase 5.2-C report. The three archived benchmark records identify GCC 11.4.0, Release and single-threaded wall-clock microbenchmarks on WSL2, but their medians of run medians do not reproduce the table. Exact linkage of the reported values to those runs, CPU identity and complete build flags remain unestablished. This is a permanent provenance limitation of the supplied evidence. The observed R4 reproduction environment is separate and is not evidence of the original benchmark environment.
 
-| Operation | Median (µs) |
+| Operation | Reported median (µs) |
 |---|---:|
 | Mass matrix | 2.783 |
 | Hybrid controller | 5.289 |
@@ -142,15 +165,15 @@ Nine recovered JSON resources contain 7,384 frames. Their structural compatibili
 Both interfaces rendered, but their aggregate datasets were unavailable in the temporary manual capture workspace: Controller Comparison did not load `experiment_summary.json`, and Performance Lab did not load the expected `results/runs/` evidence. These observations are limited to that workspace and do not establish defects in the original repository or loss of historical evidence.
 
 
-| Trajectory tracking | Surface contact |
+| Manipulator and trajectory view | Manipulator above a surface |
 |---|---|
-| ![Trajectory tracking](assets/replay/01-trajectory-tracking.PNG) | ![Surface contact](assets/replay/02-surface-contact.PNG) |
-| Adaptive high friction | Peg-in-hole |
-| ![Adaptive high friction](assets/replay/03-adaptive-high-friction.PNG) | ![Peg-in-hole](assets/replay/04-peg-in-hole.PNG) |
-| Obstacle avoidance | Control Center |
-| ![Obstacle avoidance](assets/replay/05-obstacle-avoidance.PNG) | ![Control Center](assets/replay/06-control-center.webp) |
+| ![Manipulator and trajectory view](assets/replay/01-trajectory-tracking.PNG) | ![Manipulator above a surface](assets/replay/02-surface-contact.PNG) |
+| Manipulator above a fixture | Manipulator beside a rectangular obstacle |
+| ![Manipulator above a fixture](assets/replay/03-adaptive-high-friction.PNG) | ![Manipulator beside a rectangular obstacle](assets/replay/04-peg-in-hole.PNG) |
+| High-friction adaptive contact (visible label) | Control Center |
+| ![High-friction adaptive contact (visible label)](assets/replay/05-obstacle-avoidance.PNG) | ![Control Center](assets/replay/06-control-center.webp) |
 
-The adaptive high-friction screenshot displays scenario `surface high friction mu0p7 adaptive`, time 7.04 s, phase `Track`, normal force 10.82 N and contact `YES`. These are instantaneous interface values, not aggregate metrics. The other screenshot-to-scenario associations are editorial associations based on supplied filenames and visible content.
+The screenshot stored as `05-obstacle-avoidance.PNG` visibly labels the scenario `surface high friction mu0p7 · adaptive`, time 7.04 s, phase `Track`, normal force 10.82 N and contact `YES`; its former obstacle-avoidance caption was unsupported. These are instantaneous interface values, not aggregate metrics. The other cropped screenshots use neutral descriptions of visible geometry because exact scenario associations are unestablished. Original image bytes and filenames are preserved; no exact historical replay-frame correspondence is asserted.
 
 ## Experimental validation
 
@@ -193,11 +216,11 @@ Release and Debug ASan/UBSan reproduction commands, observed R4 and R4-R1 result
 
 All experiments are simulation-derived. No physical robot deployment, sim-to-real validation, certified safety, industrial certification, hard-real-time guarantee or WCET result is established. Eight of 72 multi-seed outcomes were DEGRADED. Adaptive control is not universally superior: its force RMS was worse than hybrid in the reported 4 N disturbance condition. Discrete collision checking does not prove continuous collision freedom. The estimated-force 3 N task-abort threshold was exceeded, with a recorded peak of 3.66979 N; it is not a physical force ceiling. Historical MuJoCo contact initialization warnings and timing/provenance exclusions remain qualifications.
 
-Evidence sources: `docs/MASTER_SPEC.md`, `docs/PHASE_5_2_REPORT.md`, `docs/CONTINUITY_CHECKPOINT.md` and historical `results/runs/phase52c-final-20261224-0351/`. Experimental data are planned as a separate release asset; no release is currently authorized.
+Evidence sources: `docs/MASTER_SPEC.md`, `docs/PHASE_5_2_REPORT.md`, `docs/CONTINUITY_CHECKPOINT.md` and historical `results/runs/phase52c-final-20261224-0351/`. Experimental data are included as a separate asset of the adopted v1.0.0 distribution. Release payload checksums are provided in `KINETRA-Profile-B-RC-SHA256SUMS.txt`.
 
 ## Reproducibility and evidence
 
-Numerical claims map to the authenticated R3-A metrics inventory and claim-to-evidence map, reconciled with the authenticated Phase 5.2-C report, experiment summary and three final benchmark records. Timing and provenance exclusions remain part of the documented comparison scope. No new qualification campaign was run for R3-D.
+Numerical claims map to the authenticated R3-A metrics inventory and claim-to-evidence map, reviewed against the authenticated Phase 5.2-C report, experiment summary and three archived benchmark records. The runtime report-to-record discrepancy is disclosed above. Timing and provenance exclusions remain part of the documented comparison scope. No new qualification campaign was run for R3-D.
 
 ## Author
 
@@ -205,4 +228,4 @@ Numerical claims map to the authenticated R3-A metrics inventory and claim-to-ev
 
 ## License
 
-The owner-adopted Apache-2.0 decision applies to first-party material the copyright holder has authority to license. Copyright 2026 João Felipe de Souza. Third-party components retain their respective licenses and notices. CosmosPro and other third-party rights qualifications remain unresolved; this is not legal certification. Showcase V3 is documentarily accepted with qualifications as a separate proposed release asset; see [Showcase V3 rights and provenance](SHOWCASE-V3-RIGHTS.md). The first-party license does not automatically apply to the video.
+The owner-adopted Apache-2.0 decision applies to first-party material the copyright holder has authority to license. Copyright 2026 João Felipe de Souza. Third-party components retain their respective licenses and notices. CosmosPro and other third-party rights qualifications remain unresolved; this is not legal certification. Showcase V3 is documentarily accepted with qualifications as a separate asset of the adopted distribution; see [Showcase V3 rights and provenance](SHOWCASE-V3-RIGHTS.md). The first-party license does not automatically apply to the video.

@@ -1,6 +1,6 @@
 # Showcase V3: rights and provenance
 
-Showcase V3 is a proposed release asset. The video file is distributed separately from the source archive. Its SHA256 is `9b41d62e65562d0754db996571dcc189a5fcd4a5abf6aa3c11f3fd813ca1f2d8`.
+Showcase V3 is a separate asset of the adopted v1.0.0 distribution. The video file is distributed separately from the source archive. Its SHA256 is `9b41d62e65562d0754db996571dcc189a5fcd4a5abf6aa3c11f3fd813ca1f2d8`.
 
 Owner-declared production provenance: narration generated using ElevenLabs after activation of a paid Starter subscription, using the voice “Yu — Natural & Energetic Asian Female”; background music generated using ChatGPT; and video production requested through ChatGPT. These statements are owner declarations and do not imply endorsement by ElevenLabs or OpenAI.
 

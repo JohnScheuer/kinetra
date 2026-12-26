@@ -1,5 +1,28 @@
 ![KINETRA — conceptual vector banner](assets/brand/kinetra-hero-vector.svg)
 
+<p align="center">
+  <img src="assets/badges/release.svg" alt="Release: v1.0.0" height="20">
+  <img src="assets/badges/license.svg" alt="License: Apache 2.0" height="20">
+  <img src="assets/badges/cpp.svg" alt="C++: 20" height="20">
+  <img src="assets/badges/cmake.svg" alt="CMake: 3.22.1" height="20">
+</p>
+
+<p align="center">
+  <img src="assets/badges/mujoco.svg" alt="MuJoCo: 4.2.0" height="20">
+  <img src="assets/badges/eigen.svg" alt="Eigen: 3.4.0" height="20">
+  <img src="assets/badges/threejs.svg" alt="Three.js: r160" height="20">
+  <img src="assets/badges/doctest.svg" alt="doctest: 2.5.3" height="20">
+</p>
+
+<p align="center">
+  <img src="assets/badges/ubuntu.svg" alt="Ubuntu: 22.04" height="20">
+  <img src="assets/badges/environment.svg" alt="Environment: WSL2" height="20">
+  <img src="assets/badges/gcc.svg" alt="GCC: 11.4" height="20">
+  <img src="assets/badges/architecture.svg" alt="Architecture: x86-64" height="20">
+</p>
+
+CMake 及第三行徽章描述 R4 复现中观测到的环境（Ubuntu 22.04.5、GCC 11.4.0），不代表最低要求或兼容性矩阵。历史 Phase 5.2-C 基准测试具有独立的来源背景；详见 [REPRODUCING.md](REPRODUCING.md) 及下文运行时章节。
+
 # KINETRA 金特拉
 
 [English](README.md) · 简体中文
@@ -117,9 +140,9 @@ KR7 架构面向冗余七自由度机械臂。原生运动学提供正运动学�
 
 ![高性能运行时](assets/brand/05-runtime.svg)
 
-固定步长 Episode 执行、有界遥测接口、CSV 输出及基准测试工具支持性能分析。下表为 WSL2 主机上三次历史 Release 基准测试的各次中位数的中位数；发布前仍需补充准确的 CPU 与构建环境信息。
+固定步长 Episode 执行、有界遥测接口、CSV 输出及基准测试工具支持性能分析。Phase 5.2-C 报告将下表数值归于三次历史 Release 重复测量。三份归档基准记录注明 GCC 11.4.0、Release 以及 WSL2 上的单线程墙钟微基准测试，但对其各次中位数再取中位数并不能复现下表。报告数值与这些运行的精确关联、CPU 身份及完整构建参数仍未确定。这是现有证据的永久来源限制。R4 复现中观测到的环境与此分开，不能用来证明原始基准测试的环境。
 
-| 操作 | 中位数 (µs) |
+| 操作 | 报告中的中位数 (µs) |
 |---|---:|
 | 质量矩阵 | 2.783 |
 | 混合控制器 | 5.289 |
@@ -142,15 +165,15 @@ KR7 架构面向冗余七自由度机械臂。原生运动学提供正运动学�
 两个界面均正常显示，但临时手动截图工作区中没有可用的汇总数据集：Controller Comparison 未加载 `experiment_summary.json`，Performance Lab 未加载预期的 `results/runs/` 证据。这些观察仅适用于该临时工作区，不能据此认定原始仓库存在缺陷或历史证据丢失。
 
 
-| 轨迹跟踪 | 表面接触 |
+| 机械臂与轨迹视图 | 表面上方的机械臂 |
 |---|---|
-| ![轨迹跟踪](assets/replay/01-trajectory-tracking.PNG) | ![表面接触](assets/replay/02-surface-contact.PNG) |
-| 高摩擦自适应接触 | 轴孔装配 |
-| ![高摩擦自适应接触](assets/replay/03-adaptive-high-friction.PNG) | ![轴孔装配](assets/replay/04-peg-in-hole.PNG) |
-| 避障 | 控制中心 |
-| ![避障](assets/replay/05-obstacle-avoidance.PNG) | ![控制中心](assets/replay/06-control-center.webp) |
+| ![机械臂与轨迹视图](assets/replay/01-trajectory-tracking.PNG) | ![表面上方的机械臂](assets/replay/02-surface-contact.PNG) |
+| 夹具上方的机械臂 | 矩形障碍物旁的机械臂 |
+| ![夹具上方的机械臂](assets/replay/03-adaptive-high-friction.PNG) | ![矩形障碍物旁的机械臂](assets/replay/04-peg-in-hole.PNG) |
+| 高摩擦自适应接触（可见标签） | 控制中心 |
+| ![高摩擦自适应接触（可见标签）](assets/replay/05-obstacle-avoidance.PNG) | ![控制中心](assets/replay/06-control-center.webp) |
 
-高摩擦自适应截图显示场景 `surface high friction mu0p7 adaptive`、时间 7.04 s、阶段 `Track`、法向力 10.82 N、接触状态 `YES`。这些是界面展示的瞬时值，不是实验汇总指标。其他截图与场景的关联是根据文件名和可见内容作出的编辑性标注。
+保存为 `05-obstacle-avoidance.PNG` 的截图明确标注场景 `surface high friction mu0p7 · adaptive`、时间 7.04 s、阶段 `Track`、法向力 10.82 N、接触状态 `YES`；原有避障图注缺乏支持。这些是界面展示的瞬时值，不是实验汇总指标。其他裁剪截图仅对可见几何作中性描述，因为精确场景关联尚未确定。原图字节及文件名均予保留；不主张与任何精确历史回放帧对应。
 
 ## 实验验证
 
@@ -191,13 +214,13 @@ Release 与 Debug ASan/UBSan 复现命令、R4 和 R4-R1 的观测结果、依�
 
 ## 可复现性与证据
 
-数值声明对应经过认证的 R3-A 指标清单及声明到证据映射，并与经过认证的 Phase 5.2-C 报告、实验摘要和三份最终基准记录进行了核对。时间和来源排除项仍属于既有对比范围的一部分。R3-D 未开展新的资格验证活动。
+数值声明对应经过认证的 R3-A 指标清单及声明到证据映射，并与经过认证的 Phase 5.2-C 报告、实验摘要和三份归档基准记录进行了核对。运行时报告与记录之间的差异已在上文披露。时间和来源排除项仍属于既有对比范围的一部分。R3-D 未开展新的资格验证活动。
 
 ## 技术限制与证据
 
 所有实验均来自仿真。没有证据证明实体机器人部署、仿真到现实验证、认证安全、工业认证、硬实时保证或 WCET 结果。72 项多种子结果中有八项为 DEGRADED。自适应控制并非始终优于基线：在报告的 4 N 扰动条件下，其力跟踪均方根误差高于混合控制。离散碰撞检测不能证明连续路径无碰撞。基于估计力的 3 N 任务中止阈值曾被超过，记录峰值为 3.66979 N；该阈值不是实体力上限。历史 MuJoCo 接触初始化警告以及时间和来源排除项仍是资格限制。
 
-证据来源：`docs/MASTER_SPEC.md`、`docs/PHASE_5_2_REPORT.md`、`docs/CONTINUITY_CHECKPOINT.md` 及历史 `results/runs/phase52c-final-20261224-0351/`。实验数据拟作为独立发布附件；当前尚未授权发布。
+证据来源：`docs/MASTER_SPEC.md`、`docs/PHASE_5_2_REPORT.md`、`docs/CONTINUITY_CHECKPOINT.md` 及历史 `results/runs/phase52c-final-20261224-0351/`。实验数据已作为采纳的 v1.0.0 分发内容的独立附件纳入。发布载荷的校验值见 `KINETRA-Profile-B-RC-SHA256SUMS.txt`。
 
 ## 作者
 
@@ -205,4 +228,4 @@ Release 与 Debug ASan/UBSan 复现命令、R4 和 R4-R1 的观测结果、依�
 
 ## 许可
 
-第一方材料采用 Apache-2.0（限作者有权许可的材料），版权所有 João Felipe de Souza，2026。第三方组件适用各自许可与声明。CosmosPro 及其他第三方权利资格事项仍未解决；本说明不构成法律认证。Showcase V3 经带限定的文件级文档审查后接受为单独拟议发布附件，详见 [Showcase V3 权利与来源说明](SHOWCASE-V3-RIGHTS.zh-CN.md)。第一方许可不会自动适用于该视频。
+第一方材料采用 Apache-2.0（限作者有权许可的材料），版权所有 João Felipe de Souza，2026。第三方组件适用各自许可与声明。CosmosPro 及其他第三方权利资格事项仍未解决；本说明不构成法律认证。Showcase V3 经带限定的文件级文档审查后接受为采纳的分发内容中的单独附件，详见 [Showcase V3 权利与来源说明](SHOWCASE-V3-RIGHTS.zh-CN.md)。第一方许可不会自动适用于该视频。
