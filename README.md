@@ -31,6 +31,20 @@ English · [简体中文](README.zh-CN.md)
 
 A C++20 robotics research and simulation platform for contact-rich manipulation, integrating seven-DOF modeling, control, planning, simulation and performance measurement. All experimental results are historical simulation or software measurements, not physical robot validation or industrial certification.
 
+## KINETRA Showcase V3
+
+A 92-second presentation of the KINETRA robotics research platform, featuring manipulator simulation, control and visualization.
+
+<p align="center">
+  <a href="https://github.com/JohnScheuer/kinetra/releases/download/v1.0.0/KINETRA_Showcase_V3.mp4">
+    <img src="assets/brand/kinetra-showcase-v3.jpg" alt="KINETRA Showcase V3: simulated robotic manipulator; play video" width="960">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JohnScheuer/kinetra/releases/download/v1.0.0/KINETRA_Showcase_V3.mp4">Watch KINETRA Showcase V3 — 92-second MP4</a>
+</p>
+
 ## Project overview
 
 KINETRA provides a modular software environment for studying manipulator motion, contact interaction and simulation-based evaluation. The project combines reusable native components with experiment and visualization tools; the evidence in this package is historical and remains qualified.

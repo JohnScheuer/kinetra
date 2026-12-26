@@ -31,6 +31,20 @@ CMake 及第三行徽章描述 R4 复现中观测到的环境（Ubuntu 22.04.5�
 
 面向复杂接触操作的 C++20 机器人研究与仿真平台，集成七自由度机械臂建模、控制、规划、仿真与性能测量。所有实验结果均来自历史仿真或软件测量；不代表实体机器人验证或工业认证。
 
+## KINETRA V3 项目演示
+
+92 秒项目演示，展示 KINETRA 机器人研究平台的机械臂仿真、控制与可视化能力。
+
+<p align="center">
+  <a href="https://github.com/JohnScheuer/kinetra/releases/download/v1.0.0/KINETRA_Showcase_V3.mp4">
+    <img src="assets/brand/kinetra-showcase-v3.jpg" alt="KINETRA V3 项目演示：仿真机械臂；点击播放视频" width="960">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/JohnScheuer/kinetra/releases/download/v1.0.0/KINETRA_Showcase_V3.mp4">观看 KINETRA V3 项目演示 — 92 秒 MP4</a>
+</p>
+
 ## 项目概览
 
 KINETRA 提供模块化软件环境，用于研究机械臂运动、接触交互和基于仿真的评估。项目将可复用的原生组件与实验、可视化工具结合；本文证据均为带有限定条件的历史记录。
