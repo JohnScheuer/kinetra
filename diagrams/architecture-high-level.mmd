@@ -1,0 +1,15 @@
+flowchart LR
+  Apps[Demo / experiments / benchmark / replay export] --> Episode[Episode orchestration]
+  Episode --> Task[Task reference and state machine]
+  Task --> Controller[Controller variants]
+  Controller --> Safety[SafetySupervisor]
+  Safety --> Sim[MuJoCo Simulator]
+  Sim --> Obs[Observation and contact estimate]
+  Obs --> Task
+  Episode --> Telemetry[TelemetryFrame / bounded SPSC ring / CSV]
+  Telemetry --> Evidence[Experiment and benchmark records]
+  Evidence --> Web[Local Control Center: data.js / app.js / scene.js]
+  Model[RobotSpec and SceneSpec] --> Episode
+  Kinematics[Kinematics] --> Controller
+  Dynamics[Dynamics] --> Controller
+  Planner[CollisionChecker / RRT-Connect] --> Task

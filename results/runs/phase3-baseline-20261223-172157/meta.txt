@@ -1,0 +1,14 @@
+phase: 3 baseline
+date: 2026-12-23T17:22:02-03:00
+git_head: d585d212b4c76b98f97f0774eec921b65b95a82f
+git_dirty: yes (Phase 1/2 working tree, uncommitted)
+compiler: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+cmake: cmake version 3.22.1
+cpu: AMD Ryzen 5 5600X 6-Core Processor
+cores: 12
+kernel: 6.18.58.1-microsoft-standard-WSL2
+os: Ubuntu 22.04.5 LTS
+build: cmake -S . -B build-p3 -G Ninja -DCMAKE_BUILD_TYPE=Release; cmake --build build-p3 -j12
+flags: -O2 -DNDEBUG -Wall -Wextra -Wno-unused-parameter -std=c++20 (from compile_commands.json; CMAKE_BUILD_TYPE=Release)
+command: ./build-p3/kinetra_bench <run dir> (3 independent runs)
+tests: 40/40 cases, 89109/89109 assertions (doctest, build-p3 Release)

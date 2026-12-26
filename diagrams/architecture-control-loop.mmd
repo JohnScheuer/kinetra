@@ -1,0 +1,10 @@
+flowchart TD
+  Tick[Fixed-step episode tick] --> Observe[Simulator observation]
+  Observe --> Estimate[ContactEstimator and task-facing estimate]
+  Estimate --> Ref[Task reference / phase / desired wrench]
+  Ref --> Compute[Selected controller: PD+g / computed torque / impedance / hybrid / adaptive]
+  Compute --> Request[Requested torque and controller diagnostics]
+  Request --> Guard[SafetySupervisor validates and mints SafeTorque]
+  Guard --> Step[MuJoCo Simulator step]
+  Step --> Frame[TelemetryFrame and episode status]
+  Frame --> Tick

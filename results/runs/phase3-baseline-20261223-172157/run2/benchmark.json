@@ -1,0 +1,10 @@
+{"schema":"kinetra_benchmark_v1","compiler":"GCC 11.4.0","build_type":"Release","note":"single-threaded wall-clock microbenchmarks on WSL2; not hard real-time","benchmarks":[{"name":"fk","unit":"us/call","samples":5000,"mean_us":0.7646592,"median_us":0.7,"p95_us":1.2,"p99_us":1.401,"max_us":38,"raw_csv":"results/bench_fk.csv"},
+{"name":"jacobian","unit":"us/call","samples":5000,"mean_us":0.5978394,"median_us":0.6,"p95_us":0.6,"p99_us":0.8,"max_us":26.3,"raw_csv":"results/bench_jacobian.csv"},
+{"name":"inverse_dynamics","unit":"us/call","samples":2000,"mean_us":1.174549,"median_us":1.1,"p95_us":1.2,"p99_us":1.2,"max_us":77.8,"raw_csv":"results/bench_inverse_dynamics.csv"},
+{"name":"mass_matrix","unit":"us/call","samples":500,"mean_us":6.512794,"median_us":6.4,"p95_us":6.5,"p99_us":8.304,"max_us":54.5,"raw_csv":"results/bench_mass_matrix.csv"},
+{"name":"ik_dls","unit":"us/solve","samples":200,"mean_us":274.68274,"median_us":156.35,"p95_us":961.969,"p99_us":2497.036,"max_us":2610.498,"raw_csv":"results/bench_ik_dls.csv"},
+{"name":"controller_hybrid","unit":"us/call","samples":2000,"mean_us":10.61754,"median_us":10,"p95_us":12.8,"p99_us":23.801,"max_us":53.1,"raw_csv":"results/bench_controller_hybrid.csv"},
+{"name":"physics_tick_1ms","unit":"us/tick","samples":500,"mean_us":7.216792,"median_us":7,"p95_us":7.1,"p99_us":13.266,"max_us":56,"raw_csv":"results/bench_physics_tick_1ms.csv"},
+{"name":"planner_rrt_connect","unit":"us/plan","samples":30,"mean_us":24129.39,"median_us":23814.827,"p95_us":25941.335,"p99_us":26041.89,"max_us":26043.775,"raw_csv":"results/bench_planner_rrt_connect.csv"},
+{"name":"telemetry_ring_push_pop","unit":"us/pair","samples":5000,"mean_us":0.0533798,"median_us":0.1,"p95_us":0.1,"p99_us":0.1,"max_us":0.1,"raw_csv":"results/bench_telemetry_ring_push_pop.csv"},
+{"name":"scheduler_jitter_1ms","unit":"us late","samples":1000,"mean_us":85.055928,"median_us":80.9795,"p95_us":109.546,"p99_us":238.65409,"max_us":424.562,"raw_csv":"results/bench_scheduler_jitter.csv"}]}

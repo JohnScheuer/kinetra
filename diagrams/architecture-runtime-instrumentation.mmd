@@ -1,0 +1,10 @@
+flowchart LR
+  Episode[Episode tick] --> Stage[Controller and other-stage timing]
+  Stage --> Bench[kinetra_bench workloads and repetitions]
+  Episode --> Frame[Fixed-size TelemetryFrame]
+  Frame --> Ring[Bounded SPSC ring]
+  Frame --> CSV[CSV writer / experiment artifacts]
+  Bench --> JSON[Benchmark JSON, metadata, resource inventory, raw CSV]
+  Ring --> Consumer[Instrumentation consumer]
+  CSV --> Consumer
+  JSON --> PerformanceLab[Selected Performance Lab evidence]

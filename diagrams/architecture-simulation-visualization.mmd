@@ -1,0 +1,9 @@
+flowchart LR
+  Scene[SceneSpec / robot and task parameters] --> Sim[MuJoCo-backed Simulator]
+  App[kinetra_experiments / demo] --> Episode[Episode and Task] --> Sim
+  Episode --> Export[Replay exporter / recorded JSON]
+  Export --> Data[web/js/data.js loader and catalog]
+  Data --> AppJS[web/js/app.js Control Center]
+  AppJS --> SceneJS[web/js/scene.js rendering and controls]
+  SceneJS --> Three[Three.js r160 + OrbitControls]
+  R1AR[9 recovered JSON recordings; contemporary provenance] --> Data

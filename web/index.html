@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINETRA · Control Center</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div class="brand-text">
+        <h1>KINETRA <span data-i18n="app.subtitle">Control Center</span></h1>
+        <p class="tagline" data-i18n="app.tagline">Precision Through Control</p>
+      </div>
+    </div>
+    <nav class="view-tabs" id="viewTabs" aria-label="Views">
+      <button class="view-tab active" data-view="replay" data-i18n="tab.replay">Mission Replay</button>
+      <button class="view-tab" data-view="compare" data-i18n="tab.compare">Controller Comparison</button>
+      <button class="view-tab" data-view="perf" data-i18n="tab.perf">Performance Lab</button>
+      <button class="view-tab" data-view="showcase" data-i18n="tab.showcase">Showcase</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="badge badge-sim" data-i18n="badge.sim">SIMULATION ONLY</span>
+      <label class="file-load">
+        <input type="file" id="fileInput" accept=".json,application/json">
+        <span>Load JSON…</span>
+      </label>
+      <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh-CN">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="views">
+    <!-- Mission Replay -->
+    <section class="view active" id="view-replay">
+      <div class="replay-layout">
+        <aside class="panel panel-left">
+          <div class="section-head">
+            <span data-i18n="panel.missions">Recorded Missions</span>
+            <span class="tag" id="replaySourceTag" data-i18n="badge.real">MEASURED RECORDING</span>
+          </div>
+          <label class="mission-search"><span class="sr-only" data-i18n="missions.search">Search recordings</span><input id="missionSearch" type="search" data-i18n-placeholder="missions.searchPlaceholder" placeholder="Search scenarios or controllers…"></label>
+          <div class="group-block">
+            <h3 data-i18n="group.A">A · Free-space tracking</h3>
+            <div class="variant-grid" id="variants-A"></div>
+          </div>
+          <div class="group-block">
+            <h3 data-i18n="group.B">B · Surface contact</h3>
+            <div class="variant-grid" id="variants-B"></div>
+          </div>
+          <div class="group-block">
+            <h3 data-i18n="group.C">C · Peg insertion</h3>
+            <div class="variant-grid" id="variants-C"></div>
+          </div>
+          <div class="group-block">
+            <h3 data-i18n="group.D">D · Obstacle planning</h3>
+            <div class="variant-grid" id="variants-D"></div>
+          </div>
+          <div class="group-block">
+            <h3 data-i18n="group.E">E · Scenario matrix (derived replays)</h3>
+            <p class="hint" data-i18n="missions.derivedNote"></p>
+            <div class="variant-grid" id="variants-E"></div>
+            <p class="hint warn-text hidden" id="variantsEMissing" data-i18n="missions.missingDerived"></p>
+          </div>
+          <div class="section-head">
+            <span data-i18n="summary.title">Run Summary</span>
+          </div>
+          <div class="summary-box">
+            <div class="kv"><span data-i18n="summary.controller">Controller</span><b id="summaryController">—</b></div>
+            <div class="kv"><span data-i18n="summary.scenario">Scenario</span><b id="summaryScenario">—</b></div>
+            <p class="summary-text" id="summaryText" data-i18n="summary.empty">Select a recording to inspect its summary.</p>
+            <div class="metric-grid" id="metricGrid"></div>
+          </div>
+        </aside>
+
+        <section class="panel panel-center">
+          <div class="viewport-panel" id="viewport">
+            <div class="hud">
+              <div class="hud-row"><span class="hud-label" data-i18n="hud.experiment">Experiment</span><b id="hudExperiment">—</b></div>
+              <div class="hud-row"><span class="hud-label" data-i18n="hud.time">Time</span><b id="hudTime">—</b></div>
+              <div class="hud-row"><span class="hud-label" data-i18n="hud.contact">Contact</span><b id="hudContact">—</b></div>
+              <div class="hud-row"><span class="hud-label" data-i18n="hud.phase">Phase</span><b id="hudPhase">—</b></div>
+              <div class="hud-terminal hidden" id="hudTerminal" data-i18n="hud.terminal">TERMINAL FRAME</div>
+            </div>
+            <button class="ctrl-btn reset-camera" id="resetCameraBtn" data-i18n-title="viewport.resetCamera" title="Reset camera">⟲</button>
+            <div class="legend">
+              <span><i class="sw sw-actual"></i><span data-i18n="legend.actual">Actual TCP</span></span>
+              <span><i class="sw sw-target"></i><span data-i18n="legend.target">Reference</span></span>
+              <span><i class="sw sw-force"></i><span data-i18n="legend.force">Contact force</span></span>
+            </div>
+            <div class="options">
+              <label><input type="checkbox" id="optTrajectory" checked><span data-i18n="opt.trajectory">Trajectories</span></label>
+              <label><input type="checkbox" id="optTarget" checked><span data-i18n="opt.target">Target frame</span></label>
+              <label><input type="checkbox" id="optForce" checked><span data-i18n="opt.force">Force vector</span></label>
+              <label><input type="checkbox" id="optFrames" checked><span data-i18n="opt.frames">TCP frames</span></label>
+              <label><input type="checkbox" id="optTrail" checked><span data-i18n="opt.trail">Trail</span></label>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-controls">
+              <button class="ctrl-btn" id="restartBtn" data-i18n-title="timeline.restart" title="Restart">⏮</button>
+              <button class="ctrl-btn" id="stepBackBtn" data-i18n-title="timeline.back" title="Step back">◀</button>
+              <button class="ctrl-btn play" id="playBtn" data-i18n-title="timeline.play" title="Play">▶</button>
+              <button class="ctrl-btn" id="stepFwdBtn" data-i18n-title="timeline.forward" title="Step forward">▶|</button>
+              <select id="speedSelect" class="speedSelect" data-i18n-title="timeline.speed" title="Speed">
+                <option value="0.25">0.25×</option>
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </div>
+            <input type="range" id="frameSlider" class="frameSlider" min="0" max="0" value="0" step="1">
+            <div class="time-readout"><span id="timeCurrent">0.00 s</span><span id="timeTotal">0.00 s</span></div>
+          </div>
+        </section>
+
+        <aside class="panel panel-right">
+          <div class="section-head">
+            <span data-i18n="status.title">Safety &amp; Contact</span>
+            <span class="tag tag-state" id="safetyTag">UNKNOWN</span>
+          </div>
+          <div class="status-grid">
+            <div class="status-card" id="safetyCard">
+              <small data-i18n="status.safety">Safety</small>
+              <b id="safetyState">UNKNOWN</b>
+            </div>
+            <div class="status-card" id="contactCard">
+              <small data-i18n="status.contact">Contact</small>
+              <b id="contactState">UNKNOWN</b>
+            </div>
+            <div class="status-card">
+              <small data-i18n="status.inContact">In contact</small>
+              <b id="inContact">UNKNOWN</b>
+            </div>
+            <div class="status-card">
+              <small data-i18n="status.phase">Phase</small>
+              <b id="phaseName">UNKNOWN</b>
+            </div>
+            <div class="status-card">
+              <small data-i18n="status.toolContacts">Tool contacts</small>
+              <b id="toolContacts">UNKNOWN</b>
+            </div>
+            <div class="status-card wide">
+              <small data-i18n="status.faultBits">Fault bits</small>
+              <b id="faultBits">UNKNOWN</b>
+            </div>
+          </div>
+
+          <div class="section-head"><span data-i18n="plot.position">Position Tracking</span><span class="tag" id="posPlotTag">—</span></div>
+          <div class="plot-wrap"><canvas id="posPlot"></canvas></div>
+          <div class="section-head"><span data-i18n="plot.force">Force Tracking</span><span class="tag" id="forcePlotTag">—</span></div>
+          <div class="plot-wrap"><canvas id="forcePlot"></canvas></div>
+          <div class="section-head"><span data-i18n="plot.torque">Joint Torques</span></div>
+          <div class="plot-wrap"><canvas id="torquePlot"></canvas></div>
+          <div class="section-head"><span data-i18n="plot.joints">Joint Angles</span></div>
+          <div class="plot-wrap"><canvas id="jointPlot"></canvas></div>
+
+          <div class="section-head"><span data-i18n="timing.title">Runtime Timing</span></div>
+          <div class="latency-grid">
+            <div><small data-i18n="timing.ctrlMedian">ctrl median</small><b id="latCtrlMed">—</b></div>
+            <div><small data-i18n="timing.ctrlP95">ctrl p95</small><b id="latCtrlP95">—</b></div>
+            <div><small data-i18n="timing.ctrlMax">ctrl max</small><b id="latCtrlMax">—</b></div>
+            <div><small data-i18n="timing.tickP95">tick p95</small><b id="latTickP95">—</b></div>
+            <div><small data-i18n="timing.frames">frames</small><b id="latFrames">—</b></div>
+          </div>
+          <div class="latency-grid">
+            <div><small data-i18n="timing.ctrlPeriod">controller period</small><b id="latCtrlPeriod">—</b></div>
+            <div><small data-i18n="timing.physDt">physics timestep</small><b id="latPhysDt">—</b></div>
+            <div><small data-i18n="timing.sample">recording sample interval</small><b id="latSample">—</b></div>
+            <div><small data-i18n="timing.playback">playback rate</small><b id="latPlayback">—</b></div>
+          </div>
+
+          <div class="section-head"><span data-i18n="notes.title">Engineering Notes</span></div>
+          <div class="notes-box" id="notesBox">—</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Controller Comparison -->
+    <section class="view" id="view-compare">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2 data-i18n="compare.title">Controller Comparison</h2>
+            <p class="page-sub" data-i18n="compare.subtitle">Hybrid force/position vs fixed low-bandwidth vs adaptive contact controller, from experiment_summary.json.</p>
+          </div>
+          <span class="tag" id="compareSourceTag">experiment_summary.json</span>
+        </div>
+        <div class="compare-layout">
+          <div class="panel">
+            <div class="section-head"><span data-i18n="compare.scenario">Scenario</span><span class="tag" id="compareSeedsTag">—</span></div>
+            <div class="scenario-list" id="compareScenarios"></div>
+            <div class="section-head"><span data-i18n="verdicts.title">Experiment Verdicts</span></div>
+            <div class="table-scroll"><table class="data-table" id="verdictTable">
+              <thead><tr>
+                <th data-i18n="verdicts.th.condition">Condition</th>
+                <th data-i18n="verdicts.th.result">Result</th>
+                <th data-i18n="verdicts.th.metric">Key metric</th>
+              </tr></thead>
+              <tbody id="verdictTableBody"></tbody>
+            </table></div>
+            <p class="hint" data-i18n="verdicts.note"></p>
+          </div>
+          <div class="panel">
+            <div class="section-head"><span id="compareScenarioTitle">—</span><span class="tag" id="compareKindTag">—</span></div>
+            <div class="compare-highlights" id="compareHighlights"></div>
+            <div class="table-scroll"><table class="data-table" id="compareTable">
+              <thead><tr>
+                <th data-i18n="compare.variant">Controller</th>
+                <th data-i18n="compare.verdicts">Verdicts</th>
+                <th data-i18n="compare.rms">Force error RMS (N)</th>
+                <th data-i18n="compare.peak">Peak normal force (N)</th>
+                <th data-i18n="compare.duty">Contact duty</th>
+              </tr></thead>
+              <tbody id="compareTableBody"></tbody>
+            </table></div>
+            <div class="chart-legend">
+              <span><i class="sw" style="background:#2DD4BF"></i><span data-i18n="compare.hybrid">Hybrid</span></span>
+              <span><i class="sw" style="background:#F0A54C"></i><span data-i18n="compare.lowbw">Low bandwidth</span></span>
+              <span><i class="sw" style="background:#E34848"></i><span data-i18n="compare.adaptive">Adaptive</span></span>
+            </div>
+            <div class="plot-wrap tall"><canvas id="compareChart"></canvas></div>
+            <div class="section-head"><span data-i18n="compare.runs">Per-run detail</span></div>
+            <div class="table-scroll"><table class="data-table" id="compareRunsTable">
+              <thead><tr>
+                <th data-i18n="compare.variant">Controller</th>
+                <th data-i18n="compare.seed">Seed</th>
+                <th data-i18n="compare.verdict">Verdict</th>
+                <th data-i18n="compare.rms">Force error RMS (N)</th>
+                <th data-i18n="compare.peak">Peak normal force (N)</th>
+                <th data-i18n="compare.duty">Contact duty</th>
+              </tr></thead>
+              <tbody id="compareRunsBody"></tbody>
+            </table></div>
+            <p class="hint" data-i18n="compare.multiseedNote"></p>
+            <p class="hint warn-text" data-i18n="compare.negative"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Performance Lab -->
+    <section class="view" id="view-perf">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h2 data-i18n="perf.title">Performance Lab</h2>
+            <p class="page-sub" data-i18n="perf.subtitle">Real Phase 3 benchmarks: baseline (pre-optimization) vs final, three independent runs each, single-threaded wall-clock on WSL2.</p>
+          </div>
+          <span class="tag" id="perfSourceTag">benchmark.json</span>
+        </div>
+        <div class="perf-grid">
+          <div class="panel">
+            <div class="section-head">
+              <span data-i18n="perf.benchmark">Benchmark</span>
+              <label class="stat-select"><span data-i18n="perf.stat">Statistic</span>
+                <select id="perfStat">
+                  <option value="median_us" selected>p50</option>
+                  <option value="p95_us">p95</option>
+                  <option value="p99_us">p99</option>
+                  <option value="max_us">max</option>
+                  <option value="mean_us">mean</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-scroll"><table class="data-table perf-table" id="perfTable">
+              <thead><tr>
+                <th data-i18n="perf.benchmark">Benchmark</th>
+                <th data-i18n="perf.unit">Unit</th>
+                <th><span data-i18n="perf.baseline">Baseline</span> <span class="col-runs">run1 · run2 · run3</span></th>
+                <th><span data-i18n="perf.final">Final</span> <span class="col-runs">run1 · run2 · run3</span></th>
+                <th data-i18n="perf.delta">Δ median (final − baseline)</th>
+              </tr></thead>
+              <tbody id="perfTableBody"></tbody>
+            </table></div>
+            <p class="hint" id="perfMissing" data-i18n="perf.missingHint"></p>
+            <p class="hint" data-i18n="perf.note"></p>
+          </div>
+          <div class="panel">
+            <div class="section-head"><span data-i18n="perf.provenance">Provenance</span></div>
+            <dl class="prov-list" id="perfProvenance"></dl>
+            <div class="perf-highlights" id="perfHighlights"></div>
+            <div class="section-head"><span data-i18n="perf.ownerValidated">Owner-validated</span></div>
+            <div class="owner-card">
+              <div class="kv"><span data-i18n="perf.latencyBefore">Closed-loop latency before</span><b>11.346 µs</b></div>
+              <div class="kv"><span data-i18n="perf.latencyAfter">after</span><b>6.745 µs</b></div>
+              <div class="kv"><span>hybrid</span><b>11.378 → 6.674 µs</b></div>
+              <div class="kv"><span>whole tick median</span><b>14.2–14.3 µs</b></div>
+              <div class="kv"><span data-i18n="perf.tests">Tests</span><b>40/40 cases · 89109 assertions</b></div>
+              <p class="hint">docs/PHASE_3_REPORT.md §8 · results/runs/phase3-final-20261223-181648/</p>
+            </div>
+            <div class="section-head"><span data-i18n="perf.caveats">Caveats</span></div>
+            <ul class="caveat-list">
+              <li data-i18n="perf.caveat1"></li>
+              <li data-i18n="perf.caveat2"></li>
+              <li data-i18n="perf.caveat3"></li>
+              <li data-i18n="perf.caveat4"></li>
+              <li data-i18n="perf.caveat5"></li>
+              <li data-i18n="perf.caveat6"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase -->
+    <section class="view" id="view-showcase">
+      <div class="showcase-stage" id="showcaseStage">
+        <div class="showcase-viewport" id="showcaseViewport"></div>
+        <div class="showcase-overlay">
+          <div class="showcase-brand">
+            <h2>KINETRA</h2>
+            <p data-i18n="app.tagline">Precision Through Control</p>
+          </div>
+          <div class="showcase-info">
+            <div class="showcase-now"><span data-i18n="showcase.now">Now playing</span><b id="showcaseNow">—</b></div>
+            <div class="showcase-telemetry" aria-live="polite">
+              <span><small data-i18n="hud.time">Time</small><b id="showcaseTime">—</b></span>
+              <span><small data-i18n="status.phase">Phase</small><b id="showcasePhase">—</b></span>
+              <span><small data-i18n="showcase.force">Normal force</small><b id="showcaseForce">—</b></span>
+              <span><small data-i18n="status.contact">Contact</small><b id="showcaseContact">—</b></span>
+            </div>
+            <div class="showcase-outcome" id="showcaseOutcome">—</div>
+            <div class="showcase-progress"><div class="showcase-bar" id="showcaseBar"></div></div>
+          </div>
+          <div class="showcase-controls">
+            <button class="ctrl-btn" id="showcaseStartBtn" data-i18n="showcase.start">Start sequence</button>
+            <button class="ctrl-btn" id="showcasePauseBtn" data-i18n="showcase.pause">Pause</button>
+            <button class="ctrl-btn" id="showcaseRestartBtn" data-i18n="showcase.restart">Restart</button>
+            <button class="ctrl-btn" id="showcaseFullscreenBtn" data-i18n="showcase.fullscreen">Fullscreen</button>
+            <button class="ctrl-btn" id="showcaseCaptureBtn" data-i18n="showcase.capture">Capture mode</button>
+            <button class="ctrl-btn" id="showcaseStopBtn" data-i18n="showcase.stop">Stop</button>
+            <select id="showcaseSpeed" class="speedSelect">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+            <button class="ctrl-btn" id="showcaseExitBtn" data-i18n="showcase.exit">Exit showcase</button>
+          </div>
+          <div class="showcase-queue" id="showcaseQueue"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p id="loadingText" data-i18n="loading.default">Loading telemetry…</p>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
